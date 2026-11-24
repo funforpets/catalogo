@@ -456,7 +456,7 @@ function primeiroNome(c) { if (!c || c.indexOf("@") >= 0) return ""; return c.tr
 function mensagem(C) {
   var nome = primeiroNome(E.loja.contato), v = E.vend.nome, L = [];
   var kit = E.kit;
-  L.push((nome ? "Oi, " + nome + "!" : "Oi!") + " Aqui é a " + v + ", da DZ Pets. Recebi a cotação da " + (E.loja.nome || "loja") + (E.prot ? " (protocolo " + E.prot + ")" : "") + ", obrigada pela lista!");
+  L.push((nome ? "Oi, " + nome + "!" : "Oi!") + " Aqui é a " + v + ", da FunForPets. Recebi a cotação da " + (E.loja.nome || "loja") + (E.prot ? " (protocolo " + E.prot + ")" : "") + ", obrigada pela lista!");
   if (!C.minimoOk) {
     L.push("Os " + C.nUn + " itens que você montou ficam em " + brl(C.tot) + (C.ipi > 0 ? ", mais " + brl(C.ipi) + " de IPI destacado na nota" : "") + ". Nosso pedido mínimo é de R$ 500 em produtos, então faltam " + brl(r2(POLITICA.MINIMO - C.tot)) + ". Chegando a R$ 500, você paga à vista com 10% de desconto" +
       (E.prazo ? " ou parcela em até 3x" : "") + (kit ? ", e como é a primeira compra da loja ainda ganha R$ 50 em produtos à sua escolha" : "") + ".");
@@ -469,12 +469,12 @@ function mensagem(C) {
     /* Caixas de It's Natural: contrapartida do frete, que é por conta da loja. Não chamar de presente nem de brinde
        (as vendedoras relataram em 17/11/2026 que o texto anterior dava a entender bonificação). */
     var cx = C.bon === 1 ? "uma caixa fechada" : C.bon + " caixas fechadas";
-    if (C.bon) t += " O frete fica por conta da loja e, para compensar esse custo, a DZ Pets manda junto " + cx + " do petisco It's Natural.";
+    if (C.bon) t += " O frete fica por conta da loja e, para compensar esse custo, a FunForPets manda junto " + cx + " do petisco It's Natural.";
     if (kit) t += (C.bon ? " Além disso, por" : " E por") + " ser a primeira compra da loja, você ganha R$ 50 em produtos à sua escolha.";
     L.push(t);
     var dicas = [], pe = proxima(POLITICA.ESCADA, C.imp), pb = E.hoje <= POLITICA.BONIF_ATE ? proxima(POLITICA.BONIF, C.tot) : null;
     if (pe && C.impIt.length && pe - C.imp <= 800) dicas.push("com mais " + brl(r2(pe - C.imp)) + " em brinquedos e acessórios, o desconto deles " + (C.esc ? "sobe para " : "começa em ") + pct(escadaDe(pe)));
-    if (pb && pb - C.tot <= 800) dicas.push("com mais " + brl(r2(pb - C.tot)) + " no pedido, a DZ Pets manda " + (C.bon ? "mais uma caixa" : "uma caixa") + " de It's Natural para compensar o frete");
+    if (pb && pb - C.tot <= 800) dicas.push("com mais " + brl(r2(pb - C.tot)) + " no pedido, a FunForPets manda " + (C.bon ? "mais uma caixa" : "uma caixa") + " de It's Natural para compensar o frete");
     if (dicas.length) L.push("Uma conta que vale olhar: " + dicas.join(", e ") + ".");
     if (C.ipi > 0) L.push("Parte dos importados tem IPI, que vem destacado na nota por cima desses valores: " + brl(C.ipi) + " neste pedido. Com o IPI, à vista fica em " + brl(C.avistaIpi) + (E.prazo ? " e a prazo em " + brl(C.prazoIpi) : "") + ".");
   }
