@@ -141,7 +141,7 @@ textarea#wpp{width:100%;min-height:170px;border:1px solid var(--borda);border-ra
           <label>Vendedora<select id="fVend"></select></label>
         </div>
         <div class="opcoes">
-          <label><input type="checkbox" id="oKit" checked><span>Primeira compra da loja (Kit Boas-Vindas)<small>Desmarque se a loja já comprou da DZ, de qualquer marca.</small></span></label>
+          <input type="checkbox" id="oKit" hidden><!-- Kit Boas-Vindas encerrado em 25/11/2026; o campo fica escondido e sempre desligado -->
           <label><input type="checkbox" id="oPrazo" checked><span>Oferecer pagamento a prazo<small>Desmarque se a loja tem pendência no Financeiro ou está como inadimplente.</small></span></label>
         </div>
       </section>
@@ -161,7 +161,7 @@ textarea#wpp{width:100%;min-height:170px;border:1px solid var(--borda);border-ra
 
       <section class="passo">
         <h2>4. Condições para a conversa</h2>
-        <p class="dica" style="margin:0 0 8px">Não vão no PDF. O PDF leva só os itens e o valor total; descontos, prazo, Kit e caixas de It's Natural são explicados por você.</p>
+        <p class="dica" style="margin:0 0 8px">Não vão no PDF. O PDF leva só os itens e o valor total; descontos, prazo e caixas de It's Natural são explicados por você.</p>
         <ul class="avisos" id="cond"></ul>
       </section>
 
@@ -307,9 +307,9 @@ function montar() {
     loja: { nome: r.loja.nome || "", cnpj: r.loja.cnpj || "", contato: r.loja.contato || "", email: r.loja.email || "",
             whatsapp: r.loja.whatsapp || "", cidade: r.loja.cidade || "", uf: UFS.indexOf(r.loja.uf) >= 0 ? r.loja.uf : "" },
     itens: r.itens, msg: { produtos: r.msgProdutos, unidades: r.msgUnidades, valor: r.msgValor, ipi: r.msgIpi },
-    editado: false, kit: true, prazo: true
+    editado: false, kit: false, prazo: true
   };
-  document.getElementById("oKit").checked = true;
+  document.getElementById("oKit").checked = false;
   document.getElementById("oPrazo").checked = true;
   preencherCampos();
   document.getElementById("etapas").hidden = false;
@@ -387,14 +387,14 @@ function renderAvisos(C) {
       "Loja de " + E.loja.uf + ": It's Natural na tabela com ST (TBRPF), mais barata que o preço do catálogo. A ST entra na nota por cima do preço; o PDF não fala de ST.");
   if (C.ipi > 0) add("", "IPI de " + brl(C.ipi) + " nos importados, destacado na nota por cima do preço (total de tabela com IPI: " + brl(C.totIpi) + "). Pedido mínimo, faixas de desconto, prazo e bonificação contam só os produtos, sem o IPI.");
   if (!E.editado && E.msg.ipi != null && Math.abs(E.msg.ipi - C.ipi) > 0.009) add("alerta", "A mensagem diz " + brl(E.msg.ipi) + " de IPI e a cotação dá " + brl(C.ipi) + ". Confira as quantidades.");
-  if (!C.minimoOk) add("atencao", "Abaixo do pedido mínimo: faltam " + brl(POLITICA.MINIMO - C.tot) + " em produtos para R$ 500,00 (o IPI não conta para o mínimo). Sem desconto, prazo nem Kit até lá.");
+  if (!C.minimoOk) add("atencao", "Abaixo do pedido mínimo: faltam " + brl(POLITICA.MINIMO - C.tot) + " em produtos para R$ 500,00 (o IPI não conta para o mínimo). Sem desconto nem prazo até lá.");
   else {
     var pe = proxima(POLITICA.ESCADA, C.imp);
     if (pe && C.impIt.length) add("", "Faltam " + brl(r2(pe - C.imp)) + " em importados para o desconto de volume de " + pct(escadaDe(pe)) + ".");
     var pb = E.hoje <= POLITICA.BONIF_ATE ? proxima(POLITICA.BONIF, C.tot) : null;
     if (pb) add("", "Faltam " + brl(r2(pb - C.tot)) + " no pedido para " + (C.bon ? "mais uma caixa" : "a primeira caixa") + " de It's Natural (contrapartida do frete).");
   }
-  add("atencao", "Antes de mandar, confira no ERP: se a loja já tem cadastro com compra (se tiver, desmarque o Kit), se o vendedor do cadastro é INADIMPL ou há título em aberto (se houver, desmarque o prazo e fale com a Gerência Comercial) e o estoque dos itens.");
+  add("atencao", "Antes de mandar, confira no ERP: se o vendedor do cadastro é INADIMPL ou há título em aberto (se houver, desmarque o prazo e fale com a Gerência Comercial) e o estoque dos itens.");
   document.getElementById("avisos").innerHTML = A.join("");
 }
 
@@ -417,7 +417,7 @@ function renderCond(C) {
   var ci = function (v) { return temIpi ? brl(r2(v + C.ipi)) + " com IPI (" + brl(v) + " em produtos)" : brl(v); };
   add("", "Valor total no PDF: " + (temIpi ? brl(C.totIpi) + " com IPI (" + brl(C.tot) + " em produtos + " + brl(C.ipi) + " de IPI)" : brl(C.tot)) + ".");
   if (!C.minimoOk) {
-    add("atencao", "Abaixo do pedido mínimo de R$ 500,00 em produtos: faltam " + brl(r2(POLITICA.MINIMO - C.tot)) + ". Sem desconto, prazo, Kit nem caixa de It's Natural até lá.");
+    add("atencao", "Abaixo do pedido mínimo de R$ 500,00 em produtos: faltam " + brl(r2(POLITICA.MINIMO - C.tot)) + ". Sem desconto, prazo nem caixa de It's Natural até lá.");
   } else {
     add("", "À vista, com 10%" + (C.esc ? " e mais " + pct(C.esc) + " de volume nos importados" : "") + ": " + ci(C.avista) + ".");
     if (E.prazo) add("", "A prazo, " + C.parc[0].replace("até ", "em até ") + " com prazo máximo de " + C.parc[1] + (C.esc ? " (" + pct(C.esc) + " nos importados)" : "") + ": " + ci(C.prazo) + ". Sujeito à consulta do CNPJ.");
