@@ -1,6 +1,6 @@
 # Catálogo de cotação FunForPets: contexto para continuar o trabalho
 
-Atualizado em 03/11/2026 (só a Ionara atende pelo catálogo; texto do Kit Boas-Vindas; contato de cotação não enviada vai ao RD). Antes: 26/10/2026 (botões "Para cães" e "Para gatos"). Este arquivo existe para que uma conversa nova com o Claude retome o catálogo sem precisar reconstruir o histórico. Ele também fica no projeto Expansão Indústria (claude/Catalogo-Cotacao-Contexto.md) e na pasta Comunicacao/Catalogo Cotacao.
+Atualizado em 03/12/2026 (ordenação padrão voltou a Menor preço). Antes: 03/11/2026 (só a Ionara atende pelo catálogo; texto do Kit Boas-Vindas; contato de cotação não enviada vai ao RD). Antes: 26/10/2026 (botões "Para cães" e "Para gatos"). Este arquivo existe para que uma conversa nova com o Claude retome o catálogo sem precisar reconstruir o histórico. Ele também fica no projeto Expansão Indústria (claude/Catalogo-Cotacao-Contexto.md) e na pasta Comunicacao/Catalogo Cotacao.
 
 ## O que é
 
@@ -76,7 +76,7 @@ GROUP BY i.cd_prod ORDER BY fat DESC;
 - Embaixo do código vem o preço de tabela por unidade e as faixas de desconto da política v1.3, com o link "Ver condições do desconto", que abre a gaveta de descontos. O preço também aparece na foto ampliada.
 - Importados: preço, "20% off" (faixa de R$ 5.000 em importados) e "30% off" (faixa máxima mais 10% à vista). Indústria (It's Natural e Mordidinhas): preço e só "10% off à vista", porque a política limita o desconto da indústria a 10%.
 - Tabela de preço: **TBRPF, Tabela FunForPets Padrão**, a mesma que a Láuria usa, para importados e Mordidinhas. **It's Natural usa a TBRFP2, Tabela FunForPets Sem ST**, porque a prospecção é em SC, onde não tem ST (decisão da Gerência Comercial). Nos importados e nas Mordidinhas as duas tabelas têm o mesmo preço; só o It's Natural muda (a Sem ST é cerca de 17% mais alta).
-- Seletor "Ordenar" ao lado da contagem de produtos: **Menor preço é o padrão** ao abrir o site (decisão da Gerência Comercial), depois Maior preço e Recomendados (ordem do catálogo; em Mais vendidos segue o ranking, em Novidades o SKU mais novo primeiro). Vale junto com qualquer filtro. A troca de ordem reinicia a contagem de posições do `view_item_list`.
+- Seletor "Ordenar" ao lado da contagem de produtos: **Menor preço é o padrão** ao abrir o site (decisão da Gerência Comercial; entre 25/11 e 03/12/2026 o padrão foi Recomendados), depois Maior preço e Recomendados (importados primeiro, com os mais vendidos pelo ranking e depois a ordem do catálogo; em Mais vendidos segue o ranking, em Novidades o SKU mais novo primeiro). Vale junto com qualquer filtro. A troca de ordem reinicia a contagem de posições do `view_item_list`.
 - O "/un." some quando o nome já diz a embalagem (pote com 50, display com 24, kit, unidades).
 - O preço fica no campo `pr` do `src/products.json`. A foto de preços de 06/10/2026 está em `src/precos-2026-10-06.txt` (SKU:preço). Para atualizar, rodar no Teia:
 
