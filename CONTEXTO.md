@@ -22,6 +22,8 @@ Desde 03/11/2026 só a Ionara atende pelo catálogo. Com uma vendedora só, o si
 
 ## Como o site está montado
 
+- 09/12/2026: fotos de 222 produtos trocadas pelas fotos oficiais refeitas pela criação. A capa é o arquivo sem número (`SKU.jpg`), a galeria é `-1`, `-2`, `-3` (até 4 fotos por produto). As próximas levas seguem o mesmo processo.
+
 - `src/template.html`: a página inteira (HTML, CSS e JS) com o marcador `__DATA__` no lugar da lista de produtos.
 - `src/products.json`: 302 produtos cadastrados (301 no ar; o 14256 espera foto). Os campos estão explicados no topo de `src/build.py`. Produto sem `img/SKU.jpg` fica fora do site automaticamente até a foto chegar.
 - `python3 src/build.py` gera o `index.html` da raiz. Nunca editar o `index.html` direto, sempre o template ou o json e rodar o build.
